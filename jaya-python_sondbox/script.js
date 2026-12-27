@@ -9,3 +9,14 @@ cards.forEach(function(card) {
 closeButton.addEventListener("click", function() {
     modal.classList.remove("open");
 });
+const terminals = document.querySelectorAll(".terminal");
+
+terminals.forEach(function(terminal) {
+    const textarea = terminal.querySelector("textarea");
+    const resetButton = terminal.querySelectorAll("button")[1];
+    const originalText = textarea.value;
+
+    resetButton.addEventListener("click", function() {
+        textarea.value = originalText;
+    });
+});
