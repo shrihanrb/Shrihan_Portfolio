@@ -97,3 +97,90 @@ header p {
     border: none;
     cursor: pointer;
 }
+.card-1 .card-image {
+    background-color: #2563eb;
+}
+.card-2 .card-image {
+    background-color: #8b5cf6;
+}
+.card-3 .card-image {
+    background-color: #10b981;
+}
+.card-4 .card-image {
+    background-color: #334155;
+}
+.card-5 .card-image {
+    background-color: #f59e0b
+}
+.card-6 .card-image {
+    background-color: #0f172a
+}
+.terminal-output {
+    background-color: #020617;
+    color: #22c552;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-family: Consolas, monospace;
+    min-height: 40px;
+    white-space: pre-wrap;  
+}
+.history-panel {
+    background-color: #334155;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+.history-panel[hidden] {
+    display: none;
+}
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.history-list button {
+    padding: 10px;
+    border-radius: 6px;
+    border:none;
+    cursor: pointer;
+    text-align:left;
+}
+.terminal textarea {
+    background-color: #0f172a;;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 15px;
+    font-family:Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+}
+.terminal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.terminal-buttons button{
+    background-color: #6366f1;
+    color:white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.terminal-buttons button:hover {
+    background-color: #4f46e5;
+}
+.playground-content {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 24px;
+}

@@ -3,18 +3,39 @@ const modal = document.querySelector(".modal")
 const closeButton = document.querySelector(".close-modal")
 cards.forEach(function(card) {
     card.addEventListener("click", function() {
-        modal.classList.add("open")
-    });
-});
-closeButton.addEventListener("click", function() {
-    modal.classList.remove("open");
-});
+        window.location.href = "playground.html";
+    })
+})
 const terminals = document.querySelectorAll(".terminal");
 
 terminals.forEach(function(terminal) {
     const textarea = terminal.querySelector("textarea");
     const resetButton = terminal.querySelectorAll("button")[1];
     const originalText = textarea.value;
+    const runButton = terminal.querySelectorAll("button")[0];
+    const output = terminal.querySelector(".terminal-output");
+    let history = [];
+    const historyButton = terminal.querySelectorAll("button")[2];
+    const historyPanel = terminal.querySelector(".history-panel");
+    const historyList = terminal.querySelector(".history-list");
+    historyButton.addEventListener("click", function() {
+        historyPanel.hidden = !historyPanel.hidden;
+        historyList.innerHTML = "";
+        history.forEach(function(version, index) {
+            const button = document.createElement("button");
+            button.textContent = "Version " + (index + 1);
+            button.addEventListener("click", function() {
+                textarea.value = version;
+                historyPanel.hidden = true;
+            });
+
+            historyList.appendChild(button);
+        })
+    })
+    runButton.addEventListener("click", function() {
+        history.push(textarea.value);
+        output.textContent = "Simulated Output: Program executed!";
+    });
 
     resetButton.addEventListener("click", function() {
         textarea.value = originalText;
