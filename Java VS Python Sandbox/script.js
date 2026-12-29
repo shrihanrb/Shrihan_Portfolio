@@ -1,9 +1,9 @@
 const cards = document.querySelectorAll(".card")
 const modal = document.querySelector(".modal")
 const closeButton = document.querySelector(".close-modal")
-cards.forEach(function(card) {
+cards.forEach(function(card, index) {
     card.addEventListener("click", function() {
-        window.location.href = "playground.html";
+        window.location.href = "playground.html?concept=" + (index + 1);
     })
 })
 const terminals = document.querySelectorAll(".terminal");
@@ -41,3 +41,17 @@ terminals.forEach(function(terminal) {
         textarea.value = originalText;
     });
 });
+const params = new URLSearchParams(window.location.search);
+const conceptNumber = Number(params.get("concept"));
+const conceptNames = [
+    "Variables",
+    "Data Types",
+    "If/Else Statements",
+    "For Loops",
+    "While Loops",
+    "Do-While Loops"
+];
+const conceptHeading = document.querySelector(".playground-content h2");
+if ((conceptHeading && conceptNumber >= 1) && conceptNumber <= 6) {
+    conceptHeading.textContent = conceptNames[conceptNumber - 1]
+}
