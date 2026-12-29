@@ -1,4 +1,4 @@
-public class intro {
+public class Print {
     public static void main(String[] args) {
         System.out.println("""
         System.out.println("Print Statements");
@@ -6,6 +6,6 @@ public class intro {
         System.out.println("I am Java");//println statements prints the output and moves the cursor to next line
         //Java does not consider " and ' as the same. You can only use "" while printng a sentence.
         //Try running this block of code above in the terminal
-        """)
+        """);
     }
 }
