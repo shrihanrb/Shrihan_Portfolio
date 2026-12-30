@@ -11,7 +11,7 @@ const terminals = document.querySelectorAll(".terminal");
 terminals.forEach(function(terminal) {
     const textarea = terminal.querySelector("textarea");
     const resetButton = terminal.querySelectorAll("button")[1];
-    const originalText = textarea.value;
+    let originalText = textarea.value;
     const runButton = terminal.querySelectorAll("button")[0];
     const output = terminal.querySelector(".terminal-output");
     let history = [];
@@ -49,16 +49,9 @@ terminals.forEach(function(terminal) {
         textarea.value = originalText;
     });
 });
-const params = new URLSearchParams(window.location.search);
-const conceptNumber = Number(params.get("concept"));
-const conceptNames = [
-    "Variables",
-    "Data Types",
-    "If/Else Statements",
-    "For Loops",
-    "While Loops",
-    "Do-While Loops"
-];
+
+
+
 const practiceProblemsbyConcept = {
     "Variables": [
         { question: "Problem 1", hint: "Hint 1"},
@@ -103,6 +96,17 @@ const practiceProblemsbyConcept = {
         { question: "problem 5", hint: "Hint 5"}
     ],
 };
+const conceptNames = [
+    "Variables",
+    "Data Types",
+    "If/Else Statements",
+    "For Loops",
+    "While Loops",
+    "Do-While Loops"
+];
+const params = new URLSearchParams(window.location.search);
+const conceptNumber = Number(params.get("concept"));
+
 function renderPracticeProblems(conceptName) {
     const list = document.querySelector(".practice-list");
     if (!list) return;
@@ -176,5 +180,81 @@ async function runJavaCode(code) {
         return (data.stdout || data.stderr || "No output").trim();
     } catch (error) {
         return "Java Runner Error: " + error.message;
+    }
+}
+
+const starterFilesByConcept = {
+    "Varibles": {
+        java: "Java Files/Variables.java",
+        python: "Python Files/Variables.py"
+    },
+    "Data Types": {
+        java: "Java Files/About.java",
+        python: "Python Files/About.py"
+    },
+    "If/Else Statements": {
+        java: "Java Files/Print.java",
+        python: "Python Files/If-Else_Statements.py"
+    }
+}
+
+async function loadStarterFile(filePath, textarea, onLoaded) {
+    if (!filePath || !textarea) return;
+    try {
+        const response = await fetch(encodeURI(filePath));
+        if (response.ok) {
+            textarea.value = await response.text();
+            textarea.value = text;
+            if (typeof onLoaded === "function") 
+                onLoaded(text);
+        }
+    } catch (error) {
+        console.error("Could not load starter file:", filePath, error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const conceptNumber = Number(params.get("concept"));
+    const conceptNames = [
+    "Variables",
+    "Data Types",
+    "If/Else Statements",
+    "For Loops",
+    "While Loops",
+    "Do-While Loops"
+];
+const currentConcept = conceptNames[conceptNumber - 1];
+const files = starterFilesByConcept[currentConcept];
+
+if (!files) return;
+
+const terminals = document.querySelectorAll(".terminal");
+terminals.forEach((terminal) => {
+    const heading = terminal.querySelector("h2, h3, h4")?.textContent.toLowerCase() || "";
+    const textarea = terminal.querySelector("textarea");
+
+    if (heading.includes("java") && files.java) {
+        loadStarterFile(files.java, textarea);
+    } else if (heading.includes("python") && files.python) {
+        loadStarterFile(files.python, textarea);
+    }
+})
+})
+const currentConcept = conceptNames[conceptNumber - 1];
+const files = starterFilesByConcept[currentConcept];
+
+if (files) {
+    const headingEl = terminal.querySelector("h2, h3, h4");
+    const heading = headingEl ? headingEl.textContent.toLowerCase() : "";
+
+    if (heading.includes("java") && files.java) {
+        loadStarterFile(files.java, textarea, (loadedText) => {
+            originalText = loadedText;
+        });
+    } else if (heading.includes("python") && files.python) {
+        loadStarterFile(files.python, textarea, (loadedText) => {
+            originalText = loadedText;
+        });
     }
 }

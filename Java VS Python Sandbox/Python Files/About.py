@@ -1,7 +1,10 @@
-print("""Python is a interpreter language meaning it executes code line by line instead of checking all the code first and then executing.
-For example if your code has no runtime error till like 5 but there is a runtime error in line 7, lines 1-5 execute perfectly and the code stops at the error
-Python was invented in December 1989 by Guido van Rossum.
-Python does not use Curly Brackets'{}' or colons(:) and semicolons(;) which makes it look almost like plain english.
-Guido van Rossum named Python after a British comedy show(Monthy Python's Flying Circus) not the snake.
-Because python runs line by line instead of all at once it takes more time to execute but can be half as short for beginers.
-Python is case-sensitive meaning hi is not the same as HI or Hi ir hI""")
+print("""Python was made in 1991 by a person named Guido van Rossum.
+It is actually named after a British comedy show called Monty Python,not snake.
+Python is a interpreted language,which basically means the computer reads and runs your code one line at a time insted of translating the whole thing first.
+It is a case-sensitive,so typing score and Score means two completely diffrent things to the computer.
+Python uses spaces and indetation to organize insted of curly brakets {} or semicolons; like other languages.
+It is a high level language,which means it looks a lot like normal English and hides all the super confusing computer hardware stuff.
+Even though it guesses types, it is still strongly typed, meaning it wont let you randomly add a word and a number together without showing an error.
+It cleans up unused memory in the backgroung so your computer doesn't crash
+The biggest downside of python is thatthat it runs slower than C++ becuase it checks your code line-by-line while it runs
+It is mostly used for backed of apps and programs""")
