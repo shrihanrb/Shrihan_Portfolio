@@ -73,8 +73,9 @@ header p {
 }
 .terminal-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    align-items: start;
 }
 .terminal {
     background-color: #1e293b;
@@ -146,17 +147,7 @@ header p {
     cursor: pointer;
     text-align:left;
 }
-.terminal textarea {
-    background-color: #0f172a;;
-    color: #e2e8f0;
-    border: 1px solid #475569;
-    border-radius: 10px;
-    padding: 15px;
-    font-family:Consolas, monospace;
-    font-size: 14px;
-    line-height: 1.6;
-    resize: vertical;
-}
+
 .terminal-buttons {
     display: flex;
     gap: 10px;

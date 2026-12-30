@@ -32,9 +32,17 @@ terminals.forEach(function(terminal) {
             historyList.appendChild(button);
         })
     })
-    runButton.addEventListener("click", function() {
+    runButton.addEventListener("click", async function() {
         history.push(textarea.value);
-        output.textContent = "Simulated Output: Program executed!";
+
+        const heading = terminal.querySelector("h3").textContent;
+        output.textContent = "Running...";
+
+        if (heading.toLowerCase().includes("python")) {
+            output.textContent = await runPythonCode(textarea.value);
+        }else {
+            output.textContent = await runJavaCode(textarea.value);
+        }
     });
 
     resetButton.addEventListener("click", function() {
@@ -51,7 +59,122 @@ const conceptNames = [
     "While Loops",
     "Do-While Loops"
 ];
+const practiceProblemsbyConcept = {
+    "Variables": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "Problem 5", hint: "Hint 5"}
+    ],
+    "Data Types": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+    "If/Else Statements": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+    "For Loops": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+    "While Loops": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+    "Do-While Loops": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+};
+function renderPracticeProblems(conceptName) {
+    const list = document.querySelector(".practice-list");
+    if (!list) return;
+
+    list.innerHTML = "";
+    const problems = practiceProblemsbyConcept[conceptName] || [];
+
+    problems.forEach(function(item, index) {
+        const card = document.createElement("div");
+        card.className = "practice-item"; 
+        card.innerHTML = "<p><strong>" + (index + 1) +  ".</strong>" + item.question + "</p>" + "<details><summary>Hint</summary><p>" + item.hint + "</p></details>";
+        list.appendChild(card);
+    });
+}
 const conceptHeading = document.querySelector(".playground-content h2");
 if ((conceptHeading && conceptNumber >= 1) && conceptNumber <= 6) {
     conceptHeading.textContent = conceptNames[conceptNumber - 1]
+    renderPracticeProblems(conceptNames[conceptNumber - 1]);
+}
+let pyodideInstance = null;
+async function runPythonCode(code) {
+    let outputText = "";
+
+    try {
+        if(typeof loadPyodide !== "function") {
+            return "Pyodide script not loaded in playground.html.";
+        }
+        if (!pyodideInstance) {
+            pyodideInstance = await loadPyodide();
+        }
+
+        pyodideInstance.setStdout({
+            batched: function(text) {
+                outputText += text + "\n";
+            }
+        });
+
+        await pyodideInstance.runPythonAsync(code);
+        return outputText.trim() || "No output";
+        } catch (error) {
+        return "Python Error: " + error.message;
+        }
+}
+
+
+async function runJavaCode(code) {
+    if (!code || !code.trim()) {
+        return "Please enetr code first";
+    }
+
+    try {
+        const response = await fetch ("https://api.codapi.org/v1/exec", {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                sandbox: "java",
+                command: "run",
+                files: {
+                    "": code
+                }
+            })
+        });
+
+        if (!response.ok) {
+            return "Codapi error: HTTP " + response.status;
+        }
+
+        const data = await response.json();
+        return (data.stdout || data.stderr || "No output").trim();
+    } catch (error) {
+        return "Java Runner Error: " + error.message;
+    }
 }
