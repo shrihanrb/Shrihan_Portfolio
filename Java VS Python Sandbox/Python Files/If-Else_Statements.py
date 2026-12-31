@@ -1,4 +1,3 @@
-print("""
 #Now let's learn about If/Else Statements
 #We use an if statement when we want some part of our code to execute only if a condition is tru or false
 #Here is an example of a payment

@@ -1,4 +1,4 @@
-print("""#Now Let's talk about variables in python
+#Now Let's talk about variables in python
 #There are 4 main types of data-tyes which are
 #Integer(int)(All integers)
 #Float(float)(All decimal numbers)
@@ -16,4 +16,4 @@ print(z)#Here print(z) prints False
 #4U = "for you"---> this does not work as the variable is starting with a number
 for_you = "4U"#This works as a string
 y = 7.8#This is a float.
-print(y)#This prints 7.8""")
+print(y)#This prints 7.8

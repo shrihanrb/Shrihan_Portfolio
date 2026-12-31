@@ -46,7 +46,7 @@ terminals.forEach(function(terminal) {
     });
 
     resetButton.addEventListener("click", function() {
-        textarea.value = originalText;
+        textarea.value = textarea.defaultValue;
     });
 });
 
@@ -184,7 +184,7 @@ async function runJavaCode(code) {
 }
 
 const starterFilesByConcept = {
-    "Varibles": {
+    "Variables": {
         java: "Java Files/Variables.java",
         python: "Python Files/Variables.py"
     },
@@ -203,58 +203,26 @@ async function loadStarterFile(filePath, textarea, onLoaded) {
     try {
         const response = await fetch(encodeURI(filePath));
         if (response.ok) {
-            textarea.value = await response.text();
+            const text = await response.text();
+            textarea.defaultValue = text;
             textarea.value = text;
-            if (typeof onLoaded === "function") 
-                onLoaded(text);
         }
     } catch (error) {
         console.error("Could not load starter file:", filePath, error);
     }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    const params = new URLSearchParams(window.location.search);
-    const conceptNumber = Number(params.get("concept"));
-    const conceptNames = [
-    "Variables",
-    "Data Types",
-    "If/Else Statements",
-    "For Loops",
-    "While Loops",
-    "Do-While Loops"
-];
-const currentConcept = conceptNames[conceptNumber - 1];
-const files = starterFilesByConcept[currentConcept];
+const conceptFiles = starterFilesByConcept[conceptNames[conceptNumber - 1]];
 
-if (!files) return;
+if (conceptFiles) {
+    terminals.forEach(function(terminal) {
+        const heading = terminal.querySelector("h3").textContent.toLowerCase();
+        const textarea = terminal.querySelector("textarea");
 
-const terminals = document.querySelectorAll(".terminal");
-terminals.forEach((terminal) => {
-    const heading = terminal.querySelector("h2, h3, h4")?.textContent.toLowerCase() || "";
-    const textarea = terminal.querySelector("textarea");
-
-    if (heading.includes("java") && files.java) {
-        loadStarterFile(files.java, textarea);
-    } else if (heading.includes("python") && files.python) {
-        loadStarterFile(files.python, textarea);
-    }
-})
-})
-const currentConcept = conceptNames[conceptNumber - 1];
-const files = starterFilesByConcept[currentConcept];
-
-if (files) {
-    const headingEl = terminal.querySelector("h2, h3, h4");
-    const heading = headingEl ? headingEl.textContent.toLowerCase() : "";
-
-    if (heading.includes("java") && files.java) {
-        loadStarterFile(files.java, textarea, (loadedText) => {
-            originalText = loadedText;
-        });
-    } else if (heading.includes("python") && files.python) {
-        loadStarterFile(files.python, textarea, (loadedText) => {
-            originalText = loadedText;
-        });
-    }
+        if (heading.includes("java")) {
+            loadStarterFile(conceptFiles.java, textarea);
+        } else {
+            loadStarterFile(conceptFiles.python, textarea);
+        }
+    });
 }
