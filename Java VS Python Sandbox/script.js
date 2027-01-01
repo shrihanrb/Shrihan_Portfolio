@@ -53,14 +53,21 @@ terminals.forEach(function(terminal) {
 
 
 const practiceProblemsbyConcept = {
-    "Variables": [
+    "About": [
         { question: "Problem 1", hint: "Hint 1"},
         { question: "Problem 2", hint: "Hint 2"},
         { question: "Problem 3", hint: "Hint 3"},
         { question: "Problem 4", hint: "Hint 4"},
         { question: "Problem 5", hint: "Hint 5"}
     ],
-    "Data Types": [
+    "Print": [
+        { question: "Problem 1", hint: "Hint 1"},
+        { question: "Problem 2", hint: "Hint 2"},
+        { question: "Problem 3", hint: "Hint 3"},
+        { question: "Problem 4", hint: "Hint 4"},
+        { question: "problem 5", hint: "Hint 5"}
+    ],
+    "Variables": [
         { question: "Problem 1", hint: "Hint 1"},
         { question: "Problem 2", hint: "Hint 2"},
         { question: "Problem 3", hint: "Hint 3"},
@@ -97,8 +104,9 @@ const practiceProblemsbyConcept = {
     ],
 };
 const conceptNames = [
+    "About",
+    "Print",
     "Variables",
-    "Data Types",
     "If/Else Statements",
     "For Loops",
     "While Loops",
@@ -184,17 +192,33 @@ async function runJavaCode(code) {
 }
 
 const starterFilesByConcept = {
+    "About": {
+        java: "Java Files/About.java",
+        python: "Python Files/About.py"
+    },
+    "Print": {
+        java: "Java Files/Print.java",
+        python: "Python Files/Print.py"
+    },
     "Variables": {
         java: "Java Files/Variables.java",
         python: "Python Files/Variables.py"
     },
-    "Data Types": {
-        java: "Java Files/About.java",
-        python: "Python Files/About.py"
-    },
     "If/Else Statements": {
-        java: "Java Files/Print.java",
+        java: "Java Files/If_Else_Statements.java",
         python: "Python Files/If-Else_Statements.py"
+    },
+    "For Loops": {
+        java: "Java Files/For_Loops.java",
+        python: "Python Files/For_Loops.py"
+    },
+    "While Loops": {
+        java: "Java Files/While_Loops.java",
+        python: "Python Files/While_Loops.py"
+    },
+    "Do-While Loops": {
+        java: "Java Files/Do_While_Loops.java",
+        python: "Python Files/Do-While_Loops.py"
     }
 }
 
