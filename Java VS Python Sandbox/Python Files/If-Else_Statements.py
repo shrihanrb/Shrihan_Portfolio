@@ -33,3 +33,4 @@ else:
 #This only happens if the rating is 4 or 3
 #This says if rating is not 5, 4, or 3
 #This happens if rating is 1 or 2
+#We use elif if we want to add another condition in the if statement

@@ -50,8 +50,6 @@ terminals.forEach(function(terminal) {
     });
 });
 
-
-
 const practiceProblemsbyConcept = {
     "About": [
         { question: "Problem 1", hint: "Hint 1"},
@@ -103,6 +101,7 @@ const practiceProblemsbyConcept = {
         { question: "problem 5", hint: "Hint 5"}
     ],
 };
+
 const conceptNames = [
     "About",
     "Print",
@@ -112,6 +111,7 @@ const conceptNames = [
     "While Loops",
     "Do-While Loops"
 ];
+
 const params = new URLSearchParams(window.location.search);
 const conceptNumber = Number(params.get("concept"));
 
@@ -129,6 +129,7 @@ function renderPracticeProblems(conceptName) {
         list.appendChild(card);
     });
 }
+
 const conceptHeading = document.querySelector(".playground-content h2");
 if ((conceptHeading && conceptNumber >= 1) && conceptNumber <= 6) {
     conceptHeading.textContent = conceptNames[conceptNumber - 1]

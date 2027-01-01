@@ -1,5 +1,5 @@
 public class While_Loops {
-    public static coid main(String[] args) {
+    public static void main(String[] args) {
         int hp = 15;
         int hit = 5;
         while (hp >= 0) {
