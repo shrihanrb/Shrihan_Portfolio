@@ -3,7 +3,6 @@ while True:
     1. Fries
     2. Burger
     3. Pizza
-    
     4. Tacos
     5. Show again""")
     ans = 3

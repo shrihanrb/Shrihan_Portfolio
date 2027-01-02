@@ -94,7 +94,7 @@ function renderPracticeProblems(conceptName) {
     list.innerHTML = "";
     const problems = practiceProblemsbyConcept[conceptName] || [];
 
-    if (problems.lenght === 0) {
+    if (problems.length === 0) {
         if(section) section.hidden = true;
         return
     }

@@ -15,6 +15,7 @@ public class Do_While_Loops {
             ans = 3;
             }while (ans == 5);
             scanner.close();
+//---------------------------------------------------------------------------------
 //This is a do-while loop
 //It first executes the code and then depending on the condition
 //it will repeat or stop
