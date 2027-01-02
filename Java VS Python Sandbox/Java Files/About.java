@@ -1,5 +1,5 @@
 public class About {
-    public void main(String[] args) {
+    public static void main(String[] args) {
         System.out.println("""
         Java was made in 1995 by James Gosling and got its name from coffee, which is why the iogo is a coffee cup.
         Its main rule is "Write once, run anywhere" because the exact same code can run on Windows,Mac,and Linux without you having to change anything.

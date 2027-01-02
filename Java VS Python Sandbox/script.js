@@ -51,54 +51,25 @@ terminals.forEach(function(terminal) {
 });
 
 const practiceProblemsbyConcept = {
-    "About": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "Problem 5", hint: "Hint 5"}
-    ],
     "Print": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
+        { question: "Output the Word 'Hi'", hint: "Replace the text in the quotes in brackets"},
+        { question: "Output 'What is the weather?'", hint: "Replace the text in the quotes in brackets"}
     ],
     "Variables": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
+        { question: "Assign variable hp 5", hint: "Make a new variable(int) and set it equal to 5"},
+        { question: "Assign variable awake True", hint: "Make a new variable(boolean) and set it equal to True"}
     ],
     "If/Else Statements": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
+        { question: "Make the reamining balance 14", hint: "Increase balance"},
+        { question: "Make the code output Excellent", hint: "Change the rating"}
     ],
     "For Loops": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
+        { question: "Output 'Hi!' 7 times", hint: "Change the current output"},
+        { question: "Make the loops run 3 times", hint: "Change the current 7"}
     ],
     "While Loops": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
-    ],
-    "Do-While Loops": [
-        { question: "Problem 1", hint: "Hint 1"},
-        { question: "Problem 2", hint: "Hint 2"},
-        { question: "Problem 3", hint: "Hint 3"},
-        { question: "Problem 4", hint: "Hint 4"},
-        { question: "problem 5", hint: "Hint 5"}
+        { question: "Make the player die in only 3 hits", hint: "Increase hit"},
+        { question: "make the player die in 10 hits", hint: "Increase hp"}
     ],
 };
 
@@ -116,12 +87,25 @@ const params = new URLSearchParams(window.location.search);
 const conceptNumber = Number(params.get("concept"));
 
 function renderPracticeProblems(conceptName) {
+    const section = document.querySelector(".practice-problems")
     const list = document.querySelector(".practice-list");
     if (!list) return;
 
     list.innerHTML = "";
     const problems = practiceProblemsbyConcept[conceptName] || [];
 
+    if (problems.lenght === 0) {
+        if(section) section.hidden = true;
+        return
+    }
+
+    if (section) {
+        section.hidden = false;
+        const heading = section.querySelector("h3");
+        if (heading) heading.textContent = "Practice Problems(" + problems.length + ")";
+    }
+
+    list.innerHTML = "";
     problems.forEach(function(item, index) {
         const card = document.createElement("div");
         card.className = "practice-item"; 
@@ -131,7 +115,7 @@ function renderPracticeProblems(conceptName) {
 }
 
 const conceptHeading = document.querySelector(".playground-content h2");
-if ((conceptHeading && conceptNumber >= 1) && conceptNumber <= 6) {
+if ((conceptHeading && conceptNumber >= 1) && conceptNumber <= 7) {
     conceptHeading.textContent = conceptNames[conceptNumber - 1]
     renderPracticeProblems(conceptNames[conceptNumber - 1]);
 }
@@ -163,7 +147,7 @@ async function runPythonCode(code) {
 
 async function runJavaCode(code) {
     if (!code || !code.trim()) {
-        return "Please enetr code first";
+        return "Please enter code first";
     }
 
     try {

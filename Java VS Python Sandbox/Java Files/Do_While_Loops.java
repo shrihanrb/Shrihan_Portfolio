@@ -12,8 +12,15 @@ public class Do_While_Loops {
             System.out.println("4. Tacos");
             System.out.println("5. Show again");
             System.out.print("Please enter the number: ");
-            ans = scanner.nextInt();
+            ans = 3;
             }while (ans == 5);
             scanner.close();
+//This is a do-while loop
+//It first executes the code and then depending on the condition
+//it will repeat or stop
+//Here all the scanner programs are here so the user can input their desired number
+//But because this is in web we cant do that
+//To do that in other java program we just have to change line 15 to
+//ans = keyboard.nextInt();
     }
 }
